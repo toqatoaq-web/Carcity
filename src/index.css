@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-display: 'Chakra Petch', 'Cairo', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-ar);
+    background-color: #060b16;
+    color: #f1f5f9;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Guarantee >= 16px on all inputs to prevent mobile browser auto-zoom */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+.font-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fluent Glassmorphism (deep navy & slate with subtle luminous borders)
+   Used on menus and modals. Lightweight HUD variant avoids backdrop-filter
+   directly over the active WebGL canvas so software WebGL never stalls. */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(13, 24, 46, 0.86) 0%, rgba(9, 15, 30, 0.92) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 60px rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-hud {
+  background: linear-gradient(160deg, rgba(12, 22, 42, 0.78) 0%, rgba(7, 13, 26, 0.82) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 8px 24px rgba(2, 6, 23, 0.45);
+}
+
+.glass-btn {
+  background: linear-gradient(165deg, rgba(30, 48, 82, 0.68) 0%, rgba(14, 24, 46, 0.78) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-btn:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 18px rgba(56, 189, 248, 0.22);
+}
+
+.glass-btn:active {
+  transform: scale(0.97);
+}
+
+.touch-control {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Realistic metallic throttle pedal styling */
+.metal-pedal {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 3px,
+      rgba(15, 23, 42, 0.5) 3px,
+      rgba(15, 23, 42, 0.5) 11px
+    ),
+    linear-gradient(160deg, #475569 0%, #1e293b 48%, #0f172a 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.22),
+    inset 0 -6px 14px rgba(2, 6, 23, 0.7),
+    0 10px 22px rgba(2, 6, 23, 0.6);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out, border-color 120ms ease-out;
+}
+
+.metal-pedal-pressed {
+  transform: perspective(260px) rotateX(18deg) translateY(5px) scale(0.97);
+  border-color: rgba(56, 189, 248, 0.9);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 8px rgba(14, 165, 233, 0.3),
+    0 0 22px rgba(56, 189, 248, 0.42),
+    0 3px 10px rgba(2, 6, 23, 0.8);
+}
+
+.brake-pedal-pressed {
+  transform: perspective(260px) rotateX(16deg) translateY(4px) scale(0.96);
+  border-color: rgba(248, 113, 113, 0.92);
+  box-shadow:
+    0 0 22px rgba(239, 68, 68, 0.48),
+    0 2px 8px rgba(2, 6, 23, 0.8);
+}
+
+.nos-btn-active {
+  transform: scale(0.94);
+  box-shadow:
+    0 0 32px rgba(245, 158, 11, 0.7),
+    inset 0 0 18px rgba(254, 215, 170, 0.6);
+}
+
+/* Custom sleek scrollbar inside modals */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.55);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn,
+  .metal-pedal {
+    transition: none;
+  }
+}

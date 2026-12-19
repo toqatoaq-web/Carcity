@@ -1,0 +1,6 @@
+{
+  "name": "سراب السرعة - Mirage Velocity",
+  "description": "لعبة سباق وأكشن عالم مفتوح ثلاثية الأبعاد محلية بالكامل بتصميم زجاجي عربي وأنظمة تحكم متعددة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
